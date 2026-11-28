@@ -51,7 +51,9 @@ html {
   scrollbar-color: var(--line-strong) var(--ground);
 }
 
+/* Each page hides body inline until this file loads, to stop a flash of unstyled HTML. */
 body {
+  visibility: visible;
   margin: 0;
   background: var(--ground);
   color: var(--text);
@@ -746,6 +748,46 @@ a {
   .pager .next {
     text-align: left;
   }
+}
+
+/* Page load */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    translate: 3rem 0;
+  }
+}
+@keyframes slide-in-up {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home .site-header,
+  .home .intro > :not(h1),
+  .home .section-head,
+  .home .about,
+  .home .contact,
+  .home .site-footer {
+    animation: fade-in 900ms var(--ease-out) 200ms backwards;
+  }
+  .home .intro h1 {
+    animation: slide-in-right 900ms var(--ease-out) backwards;
+  }
+  .home .project-card {
+    animation: slide-in-up 800ms var(--ease-out) calc(300ms + var(--i, 0) * 90ms) backwards;
+  }
+  .home .project-card:nth-child(2) { --i: 1; }
+  .home .project-card:nth-child(3) { --i: 2; }
+  .home .project-card:nth-child(4) { --i: 3; }
 }
 
 @media (prefers-reduced-motion: reduce) {
