@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noah Cagle · Software developer</title>
+  <meta name="description" content="Noah Cagle is a software developer studying computer science at MTSU. See four projects with their source, videos, and test records.">
+  <link rel="canonical" href="https://noahcagle.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Noah Cagle · Software developer">
+  <meta property="og:description" content="Four projects with their source, videos, and test records: MCDB, DecaFit, FoodFight.IO, and Hannah Montana Linux.">
+  <meta property="og:url" content="https://noahcagle.dev/">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/albertsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" style="display:none">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="wordmark" href="/">Noah Cagle</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li class="optional"><a href="#about">About</a></li>
+          <li><a href="/Noah-Cagle-Resume.pdf">Résumé</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro container" aria-labelledby="intro-title">
+      <h1 id="intro-title">Hi, I'm Noah.<br> I build software.</h1>
+      <p>I study computer science at Middle Tennessee State University and I'm seeking a full-time software developer role. Below are four of my projects, with links to their source, videos, and coverage so you can check the work.</p>
+      <div class="actions">
+        <a class="button" href="#projects">See the projects <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+        <a class="button button--outline" href="/Noah-Cagle-Resume.pdf" download>Download résumé <svg class="icon"><use href="#i-download"/></svg></a>
+      </div>
+    </section>
+
+    <section class="section container" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">Projects</h2>
+        <p>Each project has its own page with what I built, one decision I made, and the evidence behind it.</p>
+      </div>
+      <ul class="project-grid">
+        <li class="project-card">
+          <h3><a href="/mcdb/">MCDB</a></h3>
+          <p class="summary">A Java backend that stores data as Minecraft wool blocks and answers SQL-like queries over HTTP. A demo social site, MCSocial, runs on it.</p>
+          <ul class="tags" aria-label="Built with">
+            <li>Java</li><li>JavaScript</li><li>HTTP</li>
+          </ul>
+          <p class="status">Open source.</p>
+          <p class="proof">
+            <a href="https://github.com/NoahCagle/MCDB">Source <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+            <a href="https://www.youtube.com/watch?v=DSAnn5BOIBA">Video <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+            <a class="details" href="/mcdb/">Details<span class="sr-only"> about MCDB</span> <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+          </p>
+        </li>
+        <li class="project-card">
+          <h3><a href="/decafit/">DecaFit</a></h3>
+          <p class="summary">A React Native workout tracker that saves sets on the phone first, queues changes made offline, and sends them at the next connected launch.</p>
+          <ul class="tags" aria-label="Built with">
+            <li>TypeScript</li><li>React Native</li><li>SQLite</li><li>Supabase</li>
+          </ul>
+          <p class="status">Shipped on iOS and the web, now archived.</p>
+          <p class="proof">
+            <a href="/decafit/#evidence">Code walkthrough <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+            <a class="details" href="/decafit/">Details<span class="sr-only"> about DecaFit</span> <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+          </p>
+        </li>
+        <li class="project-card">
+          <h3><a href="/foodfight/">FoodFight.IO</a></h3>
+          <p class="summary">A multiplayer browser game I lead, built in Godot, with a Go orchestration system for matchmaking and game servers. An eight-hour synthetic load test refused no players.</p>
+          <ul class="tags" aria-label="Built with">
+            <li>Go</li><li>Godot</li><li>Fly.io</li><li>Vultr</li>
+          </ul>
+          <p class="status">Not yet released.</p>
+          <p class="proof">
+            <a href="/foodfight/#evidence">Load test <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+            <a class="details" href="/foodfight/">Details<span class="sr-only"> about FoodFight.IO</span> <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+          </p>
+        </li>
+        <li class="project-card">
+          <h3><a href="/hannah-montana-linux/">Hannah Montana Linux</a></h3>
+          <p class="summary">A Debian 13 remaster of the 2009 Hannah Montana Linux, covered by Tom's Hardware, PC Gamer, and the WAN Show.</p>
+          <ul class="tags" aria-label="Built with">
+            <li>Debian</li><li>live-build</li><li>KDE Plasma</li>
+          </ul>
+          <p class="status">Released, 26.1.1.</p>
+          <p class="proof">
+            <a href="https://gitlab.com/DecaCagle/hannahmontanalinux26">Source <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+            <a href="https://www.youtube.com/watch?v=VKx5UZsX9jw">Video <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+            <a href="https://www.tomshardware.com/software/linux/hannah-montana-linux-gets-modern-remaster-after-nearly-two-decades-sweet-niblets-new-v26-is-built-on-debian-with-a-re-skin-of-kde-plasma">Press <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+            <a class="details" href="/hannah-montana-linux/">Details<span class="sr-only"> about Hannah Montana Linux</span> <svg class="icon"><use href="#i-arrow-right"/></svg></a>
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section container" id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <h2 id="about-title">About</h2>
+      </div>
+      <div class="about">
+        <div class="about-text">
+          <p>I've been programming since I was eight, mostly on projects of my own. I'm studying <strong>Professional Computer Science at Middle Tennessee State University</strong> and working as a Fulfillment Associate at Amazon while I look for a developer role.</p>
+          <p>I also make <a class="text-link" href="https://www.youtube.com/@noah-cagle">YouTube videos</a> that explain how my projects work. The Hannah Montana Linux release video and its launch clips recorded over 425,000 combined views as of November 28, 2026.</p>
+          <p>I'm looking for a full-time, entry-level software developer role.</p>
+        </div>
+        <div class="facts">
+          <div>
+            <h3>Experience</h3>
+            <ul class="timeline">
+              <li><span class="role">Fulfillment Associate</span><span class="when">Sep 2026–present</span><span class="org">Amazon, BNA3</span></li>
+              <li><span class="role">Content Creator</span><span class="when">Aug 2025–present</span><span class="org">YouTube</span></li>
+              <li><span class="role">Overnight Stocker</span><span class="when">Jan 2024–Sep 2026</span><span class="org">Walmart, Murfreesboro, TN</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Skills</h3>
+            <ul class="skill-list">
+              <li><b>Languages:</b> Java, TypeScript, JavaScript, Go, SQL, Rust</li>
+              <li><b>Tools and platforms:</b> React Native, Expo, SQLite, Supabase, Git, Linux, Godot</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Awards</h3>
+            <ul class="timeline">
+              <li><span class="role">Hacker's Choice Award</span><span class="when">2025</span><span class="org">HackMT, Middle Tennessee State University</span></li>
+              <li><span class="role">1st Place, Java Programming</span><span class="when">2019, 2020</span><span class="org">Indiana State Business Professionals of America</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="contact" aria-labelledby="contact-title">
+      <div class="contact">
+        <div>
+          <h2 id="contact-title">Get in touch</h2>
+          <p>Email is the fastest way to reach me. My résumé has the same projects in one page.</p>
+        </div>
+        <div class="actions">
+          <a class="button" href="mailto:ncagle10@gmail.com"><svg class="icon"><use href="#i-mail"/></svg> ncagle10@gmail.com</a>
+          <a class="button button--outline" href="https://github.com/NoahCagle">GitHub <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="button button--outline" href="/Noah-Cagle-Resume.pdf" download>Résumé <svg class="icon"><use href="#i-download"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Noah Cagle</p>
+      <ul>
+        <li><a href="mailto:ncagle10@gmail.com">Email</a></li>
+        <li><a href="https://github.com/NoahCagle">GitHub</a></li>
+        <li><a href="https://www.youtube.com/@noah-cagle">YouTube</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

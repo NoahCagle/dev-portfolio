@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DecaFit: a workout tracker for iOS and the web · Noah Cagle</title>
+  <meta name="description" content="An Expo and React Native workout tracker that shipped on iOS and the web. It saves sets to SQLite first and queues offline changes for signed-in users.">
+  <link rel="canonical" href="https://noahcagle.dev/decafit/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DecaFit: a workout tracker for iOS and the web">
+  <meta property="og:description" content="An Expo and React Native workout tracker that shipped on iOS and the web. It saves sets to SQLite first and queues offline changes for signed-in users.">
+  <meta property="og:url" content="https://noahcagle.dev/decafit/">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/albertsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" style="display:none">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="wordmark" href="/">Noah Cagle</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/#projects">Projects</a></li>
+          <li class="optional"><a href="/#about">About</a></li>
+          <li><a href="/Noah-Cagle-Resume.pdf">Résumé</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <a class="back-link" href="/#projects"><svg class="icon"><use href="#i-arrow-left"/></svg> All projects</a>
+    </div>
+
+    <section class="project-hero container" aria-labelledby="project-title">
+      <h1 id="project-title">DecaFit</h1>
+      <p class="lede">A workout tracker for weight training, built with Expo and React Native. It shipped on iOS and as a web app from the same code base, and is now archived.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Built and shipped the app</dd></div>
+        <div><dt>Built with</dt><dd>TypeScript, Expo, React Native, React Native Web, SQLite, Supabase</dd></div>
+        <div><dt>Status</dt><dd>Archived</dd></div>
+        <div><dt>Code</dt><dd>Walkthrough on request</dd></div>
+      </dl>
+    </section>
+
+    <div class="container">
+      <figure class="figure"><img src="/images/decafit-landing.webp" srcset="/images/decafit-landing-960.webp 960w, /images/decafit-landing.webp 1920w" sizes="(max-width: 72rem) calc(100vw - 3rem), 69rem" width="1920" height="1080" alt="DecaFit landing page with the app logo, the tagline The Ultimate Fitness Tracker, and a phone showing the app dashboard with body weight, sleep, and a May 2025 workout calendar." fetchpriority="high" decoding="async"><figcaption>DecaFit&#39;s landing page from when the app was live. The app is now archived.</figcaption></figure>
+    </div>
+
+    <article class="write-up container" aria-labelledby="project-title">
+      <section class="block">
+        <h2>What it does</h2>
+        <div><p>A lifter logs reps and weights for each set. Saving works without a connection. When a signed-in user opens the app with a connection, it sends any changes made offline and then brings in their workout history from the cloud.</p></div>
+      </section>
+      <section class="block">
+        <h2>What I did</h2>
+        <div><ul><li>Built and shipped the app on iOS and the web from one React Native code base.</li><li>Implemented workout logging that writes reps and weights to SQLite before attempting a cloud write.</li><li>Queued offline writes for signed-in users when Supabase returned network status 0.</li><li>At a connected, signed-in launch, replayed the pending operations, then imported the user's Supabase workout history into SQLite, inserting or updating records by ID.</li></ul></div>
+      </section>
+      <section class="block">
+        <h2>One decision</h2>
+        <div><p><strong>Save on the phone first.</strong> When a lifter saves a set, the app writes it to SQLite before it tries the cloud. That keeps a local record of the workout even without a connection.</p><p>If the Supabase write returns network status 0 for a signed-in user, the change goes into a local queue. Each queued entry records the operation and table, with the data or target ID it needs to replay. At the next connected launch, the app replays the queue before it fetches cloud history, so the workout screens read from the same SQLite tables either way.</p></div>
+      </section>
+      <section class="block" id="evidence">
+        <h2>Evidence</h2>
+        <div><ul class="evidence"><li>The app is archived. I can walk you through the workout-saving and startup code.</li><li><a href="mailto:ncagle10@gmail.com">Email me</a> to set up a walkthrough.</li></ul></div>
+      </section>
+    </article>
+
+    <section class="section container" aria-labelledby="contact-title">
+      <div class="contact">
+        <div>
+          <h2 id="contact-title">Want to talk about DecaFit?</h2>
+          <p>Email is the fastest way to reach me. My résumé covers all four projects on one page.</p>
+        </div>
+        <div class="actions">
+          <a class="button" href="mailto:ncagle10@gmail.com"><svg class="icon"><use href="#i-mail"/></svg> Email me</a>
+          <a class="button button--outline" href="/Noah-Cagle-Resume.pdf" download>Résumé <svg class="icon"><use href="#i-download"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager container" aria-label="More projects">
+      <a href="/mcdb/"><span>Previous project</span><strong>MCDB</strong></a>
+      <a class="next" href="/foodfight/"><span>Next project</span><strong>FoodFight.IO</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Noah Cagle</p>
+      <ul>
+        <li><a href="mailto:ncagle10@gmail.com">Email</a></li>
+        <li><a href="https://github.com/NoahCagle">GitHub</a></li>
+        <li><a href="https://www.youtube.com/@noah-cagle">YouTube</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

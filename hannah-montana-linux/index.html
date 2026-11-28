@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hannah Montana Linux: a Debian 13 remaster · Noah Cagle</title>
+  <meta name="description" content="A Debian 13 remaster of the 2009 Hannah Montana Linux, built with live-build, KDE Plasma, and Calamares, and covered by Tom&#x27;s Hardware and PC Gamer.">
+  <link rel="canonical" href="https://noahcagle.dev/hannah-montana-linux/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Hannah Montana Linux: a Debian 13 remaster">
+  <meta property="og:description" content="A Debian 13 remaster of the 2009 Hannah Montana Linux, built with live-build, KDE Plasma, and Calamares, and covered by Tom&#x27;s Hardware and PC Gamer.">
+  <meta property="og:url" content="https://noahcagle.dev/hannah-montana-linux/">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/albertsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" style="display:none">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="wordmark" href="/">Noah Cagle</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/#projects">Projects</a></li>
+          <li class="optional"><a href="/#about">About</a></li>
+          <li><a href="/Noah-Cagle-Resume.pdf">Résumé</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <a class="back-link" href="/#projects"><svg class="icon"><use href="#i-arrow-left"/></svg> All projects</a>
+    </div>
+
+    <section class="project-hero container" aria-labelledby="project-title">
+      <h1 id="project-title">Hannah Montana Linux</h1>
+      <p class="lede">A Debian 13 remaster that brings back the 2009 Hannah Montana Linux, built with live-build, KDE Plasma, and the Calamares installer.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Built and released it</dd></div>
+        <div><dt>Built with</dt><dd>Debian 13, live-build, KDE Plasma, Calamares</dd></div>
+        <div><dt>Status</dt><dd>Released, 26.1.1</dd></div>
+        <div><dt>Links</dt><dd><a href="https://gitlab.com/DecaCagle/hannahmontanalinux26">Source</a> · <a href="https://gitlab.com/DecaCagle/hannahmontanalinux26/-/releases/26.1.1">Release</a> · <a href="https://www.youtube.com/watch?v=VKx5UZsX9jw">Video</a></dd></div>
+      </dl>
+    </section>
+
+    <div class="container">
+      <figure class="figure"><img src="/images/hml-desktop.webp" srcset="/images/hml-desktop-960.webp 960w, /images/hml-desktop.webp 1080w" sizes="(max-width: 72rem) calc(100vw - 3rem), 69rem" width="1080" height="608" alt="Hannah Montana Linux desktop: a purple wallpaper with the Hannah Montana logo, a photo of the character, the Linux penguin Tux, an Install Hannah Montana Linux icon, and a pink KDE Plasma taskbar." fetchpriority="high" decoding="async"><figcaption>The Hannah Montana Linux desktop, with the installer icon at the top left.</figcaption></figure>
+    </div>
+
+    <article class="write-up container" aria-labelledby="project-title">
+      <section class="block">
+        <h2>What it does</h2>
+        <div><p>Hannah Montana Linux boots as a live system and installs with Calamares. The build configuration selects the Debian release, package lists, and desktop components. The repository explains how to install live-build, configure the project, and build your own ISO.</p></div>
+      </section>
+      <section class="block">
+        <h2>What I did</h2>
+        <div><ul><li>Built and released the remaster with live-build, KDE Plasma, and Calamares.</li><li>Published the build source and instructions so others could inspect the project and build their own image.</li><li>Made a release video explaining the build.</li></ul></div>
+      </section>
+      <section class="block">
+        <h2>One decision</h2>
+        <div><p>One installation issue came down to which packages were on the image: Calamares needed GRUB packages that were not included. I added them to the live system's package list for release 26.1.1, so the installer works without downloading those packages.</p><p>The fix belonged in the image build, so it would be included in every later image.</p></div>
+      </section>
+      <section class="block" id="evidence">
+        <h2>Evidence</h2>
+        <div><ul class="evidence"><li><a href="https://gitlab.com/DecaCagle/hannahmontanalinux26">Source on GitLab</a> and <a href="https://gitlab.com/DecaCagle/hannahmontanalinux26/-/releases/26.1.1">release 26.1.1</a>.</li><li><a href="https://www.youtube.com/watch?v=VKx5UZsX9jw">Release video on YouTube</a>.</li><li>Coverage by <a href="https://www.tomshardware.com/software/linux/hannah-montana-linux-gets-modern-remaster-after-nearly-two-decades-sweet-niblets-new-v26-is-built-on-debian-with-a-re-skin-of-kde-plasma">Tom's Hardware</a>, <a href="https://www.pcgamer.com/software/operating-systems/after-17-years-a-developer-has-finally-revived-the-dream-of-hannah-montana-linux-an-open-source-operating-system-themed-around-hannah-montana/">PC Gamer</a>, and <a href="https://www.youtube.com/watch?v=T3xdCWDlc8E&amp;t=3682s">the WAN Show at 1:01:22</a>.</li><li>The release video and its Instagram and TikTok launch clips recorded over 425,000 combined views <span class="note">(as of November 28, 2026)</span>.</li></ul></div>
+      </section>
+    </article>
+
+    <section class="section container" aria-labelledby="contact-title">
+      <div class="contact">
+        <div>
+          <h2 id="contact-title">Want to talk about Hannah Montana Linux?</h2>
+          <p>Email is the fastest way to reach me. My résumé covers all four projects on one page.</p>
+        </div>
+        <div class="actions">
+          <a class="button" href="mailto:ncagle10@gmail.com"><svg class="icon"><use href="#i-mail"/></svg> Email me</a>
+          <a class="button button--outline" href="/Noah-Cagle-Resume.pdf" download>Résumé <svg class="icon"><use href="#i-download"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager container" aria-label="More projects">
+      <a href="/foodfight/"><span>Previous project</span><strong>FoodFight.IO</strong></a>
+      <a class="next" href="/mcdb/"><span>Next project</span><strong>MCDB</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Noah Cagle</p>
+      <ul>
+        <li><a href="mailto:ncagle10@gmail.com">Email</a></li>
+        <li><a href="https://github.com/NoahCagle">GitHub</a></li>
+        <li><a href="https://www.youtube.com/@noah-cagle">YouTube</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCDB: a Java backend in Minecraft · Noah Cagle</title>
+  <meta name="description" content="A Java plugin that stores data as Minecraft wool blocks and answers SQL-like queries over HTTP, with a demo social site built on it.">
+  <link rel="canonical" href="https://noahcagle.dev/mcdb/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MCDB: a Java backend in Minecraft">
+  <meta property="og:description" content="A Java plugin that stores data as Minecraft wool blocks and answers SQL-like queries over HTTP, with a demo social site built on it.">
+  <meta property="og:url" content="https://noahcagle.dev/mcdb/">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/albertsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" style="display:none">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="wordmark" href="/">Noah Cagle</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/#projects">Projects</a></li>
+          <li class="optional"><a href="/#about">About</a></li>
+          <li><a href="/Noah-Cagle-Resume.pdf">Résumé</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <a class="back-link" href="/#projects"><svg class="icon"><use href="#i-arrow-left"/></svg> All projects</a>
+    </div>
+
+    <section class="project-hero container" aria-labelledby="project-title">
+      <h1 id="project-title">MCDB</h1>
+      <p class="lede">A Java plugin for a Minecraft server that stores data as wool blocks in the world and answers SQL-like queries over HTTP. MCSocial, a demo social website, runs on it.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Built the plugin and MCSocial</dd></div>
+        <div><dt>Built with</dt><dd>Java, JavaScript, HTTP</dd></div>
+        <div><dt>Status</dt><dd>Open source</dd></div>
+        <div><dt>Links</dt><dd><a href="https://github.com/NoahCagle/MCDB">Source</a> · <a href="https://www.youtube.com/watch?v=DSAnn5BOIBA">Video</a></dd></div>
+      </dl>
+    </section>
+
+    <div class="container">
+      <figure class="figure"><img src="/images/mcdb-page-and-blocks.webp" srcset="/images/mcdb-page-and-blocks-960.webp 960w, /images/mcdb-page-and-blocks.webp 1920w" sizes="(max-width: 72rem) calc(100vw - 3rem), 69rem" width="1920" height="1080" alt="Two windows side by side: on the left, a browser showing a cat gallery page loaded from localhost:8000/files/index.html; on the right, a tall tower of multicolored wool blocks in a Minecraft world." fetchpriority="high" decoding="async"><figcaption>Left: a web page served by MCDB from localhost:8000/files/index.html. Right: the wool blocks in the Minecraft world that store that page&#39;s HTML.</figcaption></figure>
+    </div>
+
+    <article class="write-up container" aria-labelledby="project-title">
+      <section class="block">
+        <h2>What it does</h2>
+        <div><p>MCDB started as a joke about using a game as a database. The plugin stores data as Minecraft wool blocks and accepts SQL-like queries over HTTP. MCSocial, a demo social website, uses it to serve pages, posts, and uploaded files straight from the Minecraft world.</p></div>
+      </section>
+      <section class="block">
+        <h2>What I did</h2>
+        <div><ul><li>Built the Java plugin that reads and writes data stored as wool blocks.</li><li>Wrote the JavaScript for the MCSocial demo website.</li><li>Implemented user registration and token-based authentication.</li><li>Added a server-side check that a request's token belongs to a post's owner before the post can be deleted.</li></ul></div>
+      </section>
+      <section class="block">
+        <h2>One decision</h2>
+        <div><p>For MCSocial, I needed to organize posts and profiles, let users sign in, and control who could delete a post. I replaced separate operation endpoints with SQL-like commands sent to a single query endpoint, then added registration and token-based authentication.</p><p>A user could edit a delete request in the browser to target someone else's post. So I made the server check the request's login token against the post's owner before allowing deletion.</p></div>
+      </section>
+      <section class="block" id="evidence">
+        <h2>Evidence</h2>
+        <div><ul class="evidence"><li><a href="https://github.com/NoahCagle/MCDB">Source on GitHub</a>, with instructions for running the demo.</li><li><a href="https://www.youtube.com/watch?v=DSAnn5BOIBA">Video on YouTube</a> explaining binary and hexadecimal storage, HTTP requests, and MCSocial authentication.</li><li>A promotional TikTok for the project recorded 179,000+ views <span class="note">(as of November 28, 2026)</span>.</li></ul></div>
+      </section>
+    </article>
+
+    <section class="section container" aria-labelledby="contact-title">
+      <div class="contact">
+        <div>
+          <h2 id="contact-title">Want to talk about MCDB?</h2>
+          <p>Email is the fastest way to reach me. My résumé covers all four projects on one page.</p>
+        </div>
+        <div class="actions">
+          <a class="button" href="mailto:ncagle10@gmail.com"><svg class="icon"><use href="#i-mail"/></svg> Email me</a>
+          <a class="button button--outline" href="/Noah-Cagle-Resume.pdf" download>Résumé <svg class="icon"><use href="#i-download"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager container" aria-label="More projects">
+      <a href="/hannah-montana-linux/"><span>Previous project</span><strong>Hannah Montana Linux</strong></a>
+      <a class="next" href="/decafit/"><span>Next project</span><strong>DecaFit</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Noah Cagle</p>
+      <ul>
+        <li><a href="mailto:ncagle10@gmail.com">Email</a></li>
+        <li><a href="https://github.com/NoahCagle">GitHub</a></li>
+        <li><a href="https://www.youtube.com/@noah-cagle">YouTube</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
