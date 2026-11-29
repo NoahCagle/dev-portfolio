@@ -50,7 +50,7 @@
 
     <section class="project-hero container" aria-labelledby="project-title">
       <h1 id="project-title">DecaFit</h1>
-      <p class="lede">A workout tracker for weight training, built with Expo and React Native. It shipped on iOS and as a web app from the same code base, and is now archived.</p>
+      <p class="lede">I built this workout tracker with Expo and React Native. It shipped on iOS and the web from one codebase. The app is now archived.</p>
       <dl class="meta">
         <div><dt>Role</dt><dd>Built and shipped the app</dd></div>
         <div><dt>Built with</dt><dd>TypeScript, Expo, React Native, React Native Web, SQLite, Supabase</dd></div>
@@ -60,7 +60,7 @@
     </section>
 
     <div class="container">
-      <figure class="figure"><img src="/images/decafit-landing.webp" srcset="/images/decafit-landing-960.webp 960w, /images/decafit-landing.webp 1920w" sizes="(max-width: 72rem) calc(100vw - 3rem), 69rem" width="1920" height="1080" alt="DecaFit landing page with the app logo, the tagline The Ultimate Fitness Tracker, and a phone showing the app dashboard with body weight, sleep, and a May 2025 workout calendar." fetchpriority="high" decoding="async"><figcaption>DecaFit&#39;s landing page from when the app was live. The app is now archived.</figcaption></figure>
+      <figure class="figure"><img src="/images/decafit-landing.webp" srcset="/images/decafit-landing-960.webp 960w, /images/decafit-landing.webp 1920w" sizes="(max-width: 72rem) calc(100vw - 3rem), 69rem" width="1920" height="1080" alt="DecaFit landing page with the app logo, the tagline The Ultimate Fitness Tracker, and a phone showing the app dashboard with body weight, sleep, and a May 2025 workout calendar." fetchpriority="high" decoding="async"><figcaption>DecaFit&#39;s landing page from when the app was live.</figcaption></figure>
     </div>
 
     <article class="write-up container" aria-labelledby="project-title">
@@ -73,20 +73,19 @@
         <div><ul><li>Built and shipped the app on iOS and the web from one React Native code base.</li><li>Implemented workout logging that writes reps and weights to SQLite before attempting a cloud write.</li><li>Queued offline writes for signed-in users when Supabase returned network status 0.</li><li>At a connected, signed-in launch, replayed the pending operations, then imported the user's Supabase workout history into SQLite, inserting or updating records by ID.</li></ul></div>
       </section>
       <section class="block">
-        <h2>One decision</h2>
-        <div><p><strong>Save on the phone first.</strong> When a lifter saves a set, the app writes it to SQLite before it tries the cloud. That keeps a local record of the workout even without a connection.</p><p>If the Supabase write returns network status 0 for a signed-in user, the change goes into a local queue. Each queued entry records the operation and table, with the data or target ID it needs to replay. At the next connected launch, the app replays the queue before it fetches cloud history, so the workout screens read from the same SQLite tables either way.</p></div>
+        <h2>Saving workouts offline</h2>
+        <div><p>When a lifter saves a set, the app writes it to SQLite before trying to save it to Supabase. That keeps a local record of the workout even without a connection.</p><p>If the Supabase write returns network status 0 for a signed-in user, the change goes into a local queue. The app records the operation, the table, and the data or target ID it needs to replay the write. When the signed-in user next opens the app online, it replays the queue before it fetches workout history. The workout screens read from the same SQLite tables either way.</p></div>
       </section>
       <section class="block" id="evidence">
-        <h2>Evidence</h2>
-        <div><ul class="evidence"><li>The app is archived. I can walk you through the workout-saving and startup code.</li><li><a href="mailto:ncagle10@gmail.com">Email me</a> to set up a walkthrough.</li></ul></div>
+        <h2>Code walkthrough</h2>
+        <div><ul class="evidence"><li>I can walk you through the code that saves a workout and syncs it at startup.</li><li><a href="mailto:ncagle10@gmail.com">Email me</a> to set up a walkthrough.</li></ul></div>
       </section>
     </article>
 
     <section class="section container" aria-labelledby="contact-title">
       <div class="contact">
         <div>
-          <h2 id="contact-title">Want to talk about DecaFit?</h2>
-          <p>Email is the fastest way to reach me. My résumé covers all four projects on one page.</p>
+          <h2 id="contact-title">Contact</h2>
         </div>
         <div class="actions">
           <a class="button" href="mailto:ncagle10@gmail.com"><svg class="icon"><use href="#i-mail"/></svg> Email me</a>

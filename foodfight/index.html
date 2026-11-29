@@ -50,9 +50,9 @@
 
     <section class="project-hero container" aria-labelledby="project-title">
       <h1 id="project-title">FoodFight.IO</h1>
-      <p class="lede">A multiplayer browser game built in Godot, and the Go orchestration system that runs its online play. I'm the lead developer on the project.</p>
+      <p class="lede">I lead development on this Godot multiplayer browser game. I also designed the Go services that place players in matches and run the game servers.</p>
       <dl class="meta">
-        <div><dt>Role</dt><dd>Lead developer; designed the orchestration system</dd></div>
+        <div><dt>Role</dt><dd>Lead developer and orchestration system designer</dd></div>
         <div><dt>Built with</dt><dd>GDScript, Godot, Go, Fly.io, Vultr</dd></div>
         <div><dt>Status</dt><dd>Not yet released</dd></div>
         <div><dt>Team</dt><dd>Small team, led by me</dd></div>
@@ -70,23 +70,26 @@
       </section>
       <section class="block">
         <h2>What I did</h2>
-        <div><p><strong>I lead a small team on the whole project.</strong> We hand-wrote the game itself in GDScript. It is server-authoritative: one Godot project builds both the browser client and a headless dedicated server. The server decides everything that matters, such as who got hit, health, ammo, kills, and the match clock. Clients mostly send requests and draw the results.</p><p><strong>I built the orchestration system that runs online play.</strong> I designed and tested the Go matchmaker and server manager, and agents wrote most of their implementation. I reviewed their behavior against tests and dashboard readings and decided when changes were ready.</p></div>
+        <div><p><strong>I lead a small team.</strong> We hand-wrote the server-authoritative game in GDScript. One Godot project builds both the browser client and a headless dedicated server. The server controls the match clock and tracks hits, health, ammo, and kills. Clients mostly send requests and draw the results.</p><p>I designed and tested the Go matchmaker and server manager. Agents wrote most of the implementation. I reviewed their behavior against tests and dashboard readings and decided when changes were ready.</p></div>
+      </section>
+      <section class="block" id="floor">
+        <h2>Fixing the farm map floor</h2>
+        <div><p>A teammate built our farm map in one sitting, including the texture for its ground. In the game, that 460 × 689 image stretched across the whole map, and the edges between path and grass came out blocky. I recognized texture compression artifacts as soon as I opened the map. Cleaner compression removed the blocks, but the edges still blurred, because the image had too few pixels for ground that size.</p><p>I traced the texture with potrace into a four-layer SVG: grass, dark grass, path, and dark path. Godot imports an SVG as a fixed-size image, not as vector shapes, so I baked the SVG into a distance-field texture, where each pixel stores its distance to the nearest edge. My shader finds each edge from those distances and blends only about one screen pixel across it. The performance cost was negligible, so the shader replaced the raster floor. The floor keeps my teammate&#39;s design and stays sharp at any distance.</p><figure class="figure"><a href="/images/foodfight-floor-comparison.webp"><img src="/images/foodfight-floor-comparison.webp" srcset="/images/foodfight-floor-comparison-960.webp 960w, /images/foodfight-floor-comparison.webp 1920w" sizes="(max-width: 72rem) calc(100vw - 3rem), 69rem" width="1920" height="1080" alt="The same view of the farm map's dirt path three times. Original raster: jagged, blocky edges where path meets grass. Same texture with cleaner compression: smooth but blurry edges. Distance-field shader: crisp, clean edges." loading="lazy" decoding="async"></a><figcaption>The same camera view three ways: the original texture, the same texture with cleaner compression, and the distance-field shader. Select the image to open it full size.</figcaption></figure></div>
       </section>
       <section class="block">
-        <h2>One decision</h2>
-        <div><p><strong>Don't make players wait for a server to boot.</strong> A new Vultr game server takes time to start: a median of 78 seconds in the eight-hour test. A stopped Fly.io Machine starts in about two seconds. So instead of holding players, the matchmaker starts their match on Fly.io and moves it to the Vultr server between rounds once that server is up.</p></div>
+        <h2>Hosting while Vultr boots</h2>
+        <div><p>A new Vultr game server took a median of 78 seconds to start in the eight-hour test. A stopped Fly.io Machine starts in about two seconds. The matchmaker starts the match on Fly.io so players can play while Vultr boots. Once the Vultr server is ready, the match moves between rounds.</p></div>
       </section>
       <section class="block" id="evidence">
-        <h2>Evidence</h2>
-        <div><p>An eight-hour synthetic load test on November 27, 2026 kept about 400 simulated players online at once, connecting from six regions on four continents.</p><dl class="result"><div><dt>Player sessions</dt><dd>18,639</dd></div><div><dt>Players refused</dt><dd>0</dd></div><div><dt>Time to connect, p95</dt><dd>1.2 s</dd></div></dl><p>21 Fly.io Machines carried 121 players while Vultr servers booted. All 121 moved to Vultr with zero lost connections.</p><p class="note">Simulated players connect, join, and answer ping checks, but they do not play. So the test measures matchmaking, hosting, and scaling, not game server load from real play. These are test results, not production traffic. The game is not yet released, and its source is private for now.</p></div>
+        <h2>Load test results</h2>
+        <div><p>An eight-hour synthetic load test on November 27, 2026 kept about 400 simulated players online at once, connecting from six regions on four continents.</p><dl class="result"><div><dt>Player sessions</dt><dd>18,639</dd></div><div><dt>Players refused</dt><dd>0</dd></div><div><dt>Time to connect, p95</dt><dd>1.2 s</dd></div></dl><p>21 Fly.io Machines carried 121 players while Vultr servers booted. All 121 moved to Vultr with zero lost connections.</p><p class="note">The simulated players only connected, joined matches, and answered ping checks. The test measured matchmaking, hosting, and scaling. It used no production traffic and measured no game server load from active play. The game is not yet released, and its source is private for now.</p></div>
       </section>
     </article>
 
     <section class="section container" aria-labelledby="contact-title">
       <div class="contact">
         <div>
-          <h2 id="contact-title">Want to talk about FoodFight.IO?</h2>
-          <p>Email is the fastest way to reach me. My résumé covers all four projects on one page.</p>
+          <h2 id="contact-title">Contact</h2>
         </div>
         <div class="actions">
           <a class="button" href="mailto:ncagle10@gmail.com"><svg class="icon"><use href="#i-mail"/></svg> Email me</a>

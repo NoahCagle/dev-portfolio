@@ -73,11 +73,11 @@
         <div><ul><li>Built the Java plugin that reads and writes data stored as wool blocks.</li><li>Wrote the JavaScript for the MCSocial demo website.</li><li>Implemented user registration and token-based authentication.</li><li>Added a server-side check that a request's token belongs to a post's owner before the post can be deleted.</li></ul></div>
       </section>
       <section class="block">
-        <h2>One decision</h2>
-        <div><p>For MCSocial, I needed to organize posts and profiles, let users sign in, and control who could delete a post. I replaced separate operation endpoints with SQL-like commands sent to a single query endpoint, then added registration and token-based authentication.</p><p>A user could edit a delete request in the browser to target someone else's post. So I made the server check the request's login token against the post's owner before allowing deletion.</p></div>
+        <h2>Checking who can delete a post</h2>
+        <div><p>For MCSocial, I needed to organize posts and profiles, let users sign in, and control who could delete a post. I replaced separate operation endpoints with SQL-like commands sent to a single query endpoint, then added registration and token-based authentication.</p><p>A user could edit a delete request in the browser to target someone else's post. Before deleting a post, the server checks that the login token belongs to the post's owner.</p></div>
       </section>
       <section class="block" id="evidence">
-        <h2>Evidence</h2>
+        <h2>Source and demo</h2>
         <div><ul class="evidence"><li><a href="https://github.com/NoahCagle/MCDB">Source on GitHub</a>, with instructions for running the demo.</li><li><a href="https://www.youtube.com/watch?v=DSAnn5BOIBA">Video on YouTube</a> explaining binary and hexadecimal storage, HTTP requests, and MCSocial authentication.</li><li>A promotional TikTok for the project recorded 179,000+ views <span class="note">(as of November 28, 2026)</span>.</li></ul></div>
       </section>
     </article>
@@ -85,8 +85,7 @@
     <section class="section container" aria-labelledby="contact-title">
       <div class="contact">
         <div>
-          <h2 id="contact-title">Want to talk about MCDB?</h2>
-          <p>Email is the fastest way to reach me. My résumé covers all four projects on one page.</p>
+          <h2 id="contact-title">Contact</h2>
         </div>
         <div class="actions">
           <a class="button" href="mailto:ncagle10@gmail.com"><svg class="icon"><use href="#i-mail"/></svg> Email me</a>

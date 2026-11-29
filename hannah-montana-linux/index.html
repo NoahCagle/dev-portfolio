@@ -50,7 +50,7 @@
 
     <section class="project-hero container" aria-labelledby="project-title">
       <h1 id="project-title">Hannah Montana Linux</h1>
-      <p class="lede">A Debian 13 remaster that brings back the 2009 Hannah Montana Linux, built with live-build, KDE Plasma, and the Calamares installer.</p>
+      <p class="lede">I rebuilt the 2009 Hannah Montana Linux on Debian 13 with live-build, KDE Plasma, and the Calamares installer.</p>
       <dl class="meta">
         <div><dt>Role</dt><dd>Built and released it</dd></div>
         <div><dt>Built with</dt><dd>Debian 13, live-build, KDE Plasma, Calamares</dd></div>
@@ -73,11 +73,11 @@
         <div><ul><li>Built and released the remaster with live-build, KDE Plasma, and Calamares.</li><li>Published the build source and instructions so others could inspect the project and build their own image.</li><li>Made a release video explaining the build.</li></ul></div>
       </section>
       <section class="block">
-        <h2>One decision</h2>
-        <div><p>One installation issue came down to which packages were on the image: Calamares needed GRUB packages that were not included. I added them to the live system's package list for release 26.1.1, so the installer works without downloading those packages.</p><p>The fix belonged in the image build, so it would be included in every later image.</p></div>
+        <h2>Installing without a connection</h2>
+        <div><p>Calamares needed GRUB packages that the live image lacked. For release 26.1.1, I added them to the live system's package list so the installer could run without downloading them.</p><p>I put the fix in the build configuration so later images include the packages.</p></div>
       </section>
       <section class="block" id="evidence">
-        <h2>Evidence</h2>
+        <h2>Build, video, and coverage</h2>
         <div><ul class="evidence"><li><a href="https://gitlab.com/DecaCagle/hannahmontanalinux26">Source on GitLab</a> and <a href="https://gitlab.com/DecaCagle/hannahmontanalinux26/-/releases/26.1.1">release 26.1.1</a>.</li><li><a href="https://www.youtube.com/watch?v=VKx5UZsX9jw">Release video on YouTube</a>.</li><li>Coverage by <a href="https://www.tomshardware.com/software/linux/hannah-montana-linux-gets-modern-remaster-after-nearly-two-decades-sweet-niblets-new-v26-is-built-on-debian-with-a-re-skin-of-kde-plasma">Tom's Hardware</a>, <a href="https://www.pcgamer.com/software/operating-systems/after-17-years-a-developer-has-finally-revived-the-dream-of-hannah-montana-linux-an-open-source-operating-system-themed-around-hannah-montana/">PC Gamer</a>, and <a href="https://www.youtube.com/watch?v=T3xdCWDlc8E&amp;t=3682s">the WAN Show at 1:01:22</a>.</li><li>The release video and its Instagram and TikTok launch clips recorded over 425,000 combined views <span class="note">(as of November 28, 2026)</span>.</li></ul></div>
       </section>
     </article>
@@ -85,8 +85,7 @@
     <section class="section container" aria-labelledby="contact-title">
       <div class="contact">
         <div>
-          <h2 id="contact-title">Want to talk about Hannah Montana Linux?</h2>
-          <p>Email is the fastest way to reach me. My résumé covers all four projects on one page.</p>
+          <h2 id="contact-title">Contact</h2>
         </div>
         <div class="actions">
           <a class="button" href="mailto:ncagle10@gmail.com"><svg class="icon"><use href="#i-mail"/></svg> Email me</a>
