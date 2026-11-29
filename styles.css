@@ -236,9 +236,28 @@ a {
 /* Intro */
 
 .intro {
+  display: grid;
+  grid-template-columns: auto minmax(14rem, 1fr);
+  grid-template-rows: 1fr auto auto auto 1fr;
+  column-gap: var(--space-7);
+  align-content: start;
   padding-block: var(--space-9) var(--space-8);
 }
+.intro > * {
+  grid-column: 1;
+}
+.intro .portrait {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: center;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+}
 .intro h1 {
+  grid-row: 2;
   max-width: none;
   font-size: clamp(2.5rem, 1.6rem + 3vw, 3.5rem);
   line-height: 1.08;
@@ -247,6 +266,7 @@ a {
   text-wrap: balance;
 }
 .intro p {
+  grid-row: 3;
   max-width: 60ch;
   margin-top: var(--space-5);
   color: var(--muted);
@@ -254,6 +274,7 @@ a {
   line-height: 1.6;
 }
 .intro .actions {
+  grid-row: 4;
   margin-top: var(--space-6);
 }
 
@@ -718,7 +739,22 @@ a {
     display: none;
   }
   .intro {
-    padding-block: var(--space-7) var(--space-7);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    padding-block: var(--space-5) var(--space-7);
+  }
+  .intro > *,
+  .intro h1,
+  .intro p,
+  .intro .actions,
+  .intro .portrait {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .intro .portrait {
+    grid-row: auto;
+    width: 8rem;
+    margin-bottom: var(--space-5);
   }
   .intro p {
     font-size: 1.0625rem;
